@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #f6f5fb;
+  color: #1f2347;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.frost {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 40px -14px rgba(31, 35, 71, 0.22);
+}
+
+/* Scanning light that moves down over the bill */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  top: -90px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(79, 70, 184, 0) 0%,
+    rgba(79, 70, 184, 0.16) 70%,
+    rgba(255, 184, 140, 0.95) 100%
+  );
+  animation: sweep 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.scanline-light {
+  /* fade the left and right ends so the light looks like a soft wave, not a box */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 70%,
+    rgba(255, 220, 195, 0.95) 100%
+  );
+}
+
+@keyframes sweep {
+  0% { top: -90px; }
+  100% { top: 100%; }
+}
+
+.breathe {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.skeleton-line {
+  background: linear-gradient(90deg, #ecebf6 25%, #f7f6fc 50%, #ecebf6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+.drop-active {
+  background: #ecebfb;
+  border-color: #4f46b8;
+}
+
+/* Markdown summary styling (react-markdown outputs plain tags) */
+.md p { margin: 0 0 0.75rem; line-height: 1.7; }
+.md ul { margin: 0; padding-left: 1.25rem; list-style: disc; }
+.md li { margin: 0.4rem 0; line-height: 1.65; }
+.md strong { font-weight: 700; color: #3d3698; }
+
+:focus-visible {
+  outline: 3px solid rgba(79, 70, 184, 0.45);
+  outline-offset: 2px;
+}
+
+input::placeholder {
+  color: #9a9dbb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline,
+  .breathe,
+  .skeleton-line {
+    animation: none;
+  }
+  .scanline {
+    top: 40%;
+  }
+}
