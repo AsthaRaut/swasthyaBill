@@ -1,4 +1,4 @@
-# SwasthyaBill (Full Stack)
+# SwasthyaBill
 
 Hospital Bill Checker for Everyday Families. Upload a hospital bill photo or PDF, and Gemini AI reads it, compares each item with usual Indian hospital rates, and explains in simple English or Hinglish what is fair and what is overcharged.
 
